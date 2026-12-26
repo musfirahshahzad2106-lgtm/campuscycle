@@ -1,7 +1,9 @@
-data/
+data/raw/
 env
 venv/
 .venv/
 __pycache__/
 node_modules/
 dist/
+.env
+*.joblib
