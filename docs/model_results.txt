@@ -1,0 +1,3 @@
+Model results on the test data
+Baseline: MAE=176.6  RMSE=233.9  R2=-0.156
+Linear Regression: MAE=98.2  RMSE=131.1  R2=0.637
