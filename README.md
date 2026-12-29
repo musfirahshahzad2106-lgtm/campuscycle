@@ -1,72 +1,64 @@
-# \# CampusCycle
+# CampusCycle: Bike Demand Analytics
 
-# Bike rental demand dashboard with demand prediction and a RAG assistant.
+Predicts and explains hourly bike rental demand, using the Kaggle Bike Sharing Demand data (a city system, used here as a campus scenario).
 
-# 
+**Live dashboard:** https://campuscycle-frontend-mjpg.onrender.com
+**Backend health:** https://campuscycle-backend-a79f.onrender.com/api/health
 
-# Live dashboard: PASTE-YOUR-FRONTEND-LINK
+The free server sleeps when unused, so the first load can take about a minute.
 
-# Backend: https://campuscycle-api-k0wg.onrender.com
+## Features
 
-# 
+* KPI cards, filters, Recharts charts and a data table
+* Demand prediction with a Linear Regression model
+* RAG assistant that answers with source references
 
-# \## Technologies
+## Technologies
 
-# Pandas, NumPy, Matplotlib, Seaborn, scikit-learn, LangChain, FAISS, Gemini,
+Pandas, NumPy, Matplotlib, Seaborn, scikit-learn, FastAPI, React, Recharts, LangChain, FAISS, Gemini API, Docker, Render.
 
-# FastAPI, React, Recharts, Docker, Render
+## Project structure
 
-# 
+* `notebooks/` data check, EDA and model training
+* `backend/` FastAPI app, model, RAG documents and Dockerfile
+* `frontend/` React app
+* `docs/` charts, results and screenshots
 
-# \## Setup
+## Setup
 
-# 1\. Download train.csv from https://www.kaggle.com/c/bike-sharing-demand into data/
+1. Clone the repository. Python 3.12 and Node.js are needed.
+2. Download `train.csv` from https://www.kaggle.com/c/bike-sharing-demand into `data/raw/`.
+3. Create `.env` in the project folder with `GOOGLE\_API\_KEY=your\_key`.
+4. Backend (Windows CMD):
 
-# 2\. Create .env in the project folder with GOOGLE\_API\_KEY=your key
+py -3.12 -m venv .venv
+       .venv\\Scripts\\activate
+       pip install -r backend\\requirements.txt
+       cd backend
+       uvicorn main:app --reload
 
-# 3\. Backend: pip install -r backend/requirements.txt, then
 
-# &#x20;  cd backend and run: uvicorn main:app --reload
+5. Frontend (second window):
 
-# 4\. Frontend: cd frontend, npm install, npm run dev
+cd frontend
+       npm install
+       npm run dev
 
-# 
 
-# \## Key findings
+## Model
 
-# \- Demand is highest around 5 pm, with another peak around 8 am.
+Trained on the earlier 80% of dates and tested on the latest 20%. `casual` and `registered` are excluded because they add up to the target. Results are in [docs/model\_results.txt](docs/model_results.txt).
 
-# \- Demand is higher from May to October.
+The model underestimates very busy hours and overestimates very quiet ones.
 
-# \- Temperature is positively and humidity negatively related to rentals.
+## Screenshots
 
-# 
+!\[Dashboard](docs/screenshots/dashboard.png)
+!\[Prediction](docs/screenshots/prediction.png)
+!\[Assistant](docs/screenshots/assistant.png)
 
-# \## Model results
+## Team
 
-# | Model | MAE | RMSE | R2 |
-
-# | --- | --- | --- | --- |
-
-# | Baseline | 176.6 | 233.9 | -0.156 |
-
-# | Linear Regression | 141.7 | 183.7 | 0.287 |
-
-# 
-
-# \## Screenshots
-
-# !\[Dashboard](docs/screenshots/dashboard.png)
-
-# !\[Assistant](docs/screenshots/assistant.png)
-
-# !\[Prediction](docs/screenshots/prediction.png)
-
-# 
-
-# \## Team
-
-# \- Musfirah: backend, dashboard, RAG assistant, Docker, deployment
-
-# \- Ahmad Khan: data analysis, model, prediction feature
+* Musfirah Shahzad: backend, frontend, RAG assistant and deployment
+* Ahmad Khan: data analysis, machine learning and prediction
 
