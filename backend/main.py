@@ -6,3 +6,5 @@ app.add_middleware(CORSMiddleware, allow_origins=["http://localhost:5173"], allo
 @app.get("/api/health")
 def health():
     return {"status": "ok"}
+from dashboard import router as dashboard_router
+app.include_router(dashboard_router)
