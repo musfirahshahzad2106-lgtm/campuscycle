@@ -10,3 +10,5 @@ from dashboard import router as dashboard_router
 app.include_router(dashboard_router)
 from rag import router as rag_router
 app.include_router(rag_router)
+from predict import router as predict_router
+app.include_router(predict_router)

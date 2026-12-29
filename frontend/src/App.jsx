@@ -1,6 +1,7 @@
 import Chat from "./Chat";
 import { useEffect, useState } from "react";
 import { Bar, BarChart, CartesianGrid, Line, LineChart, ResponsiveContainer, Tooltip, XAxis, YAxis } from "recharts";
+import Predict from "./Predict.jsx";
 
 const API = import.meta.env.VITE_API_URL || "http://localhost:8000";
 
@@ -95,6 +96,7 @@ export default function App() {
           </div>
         </>
       )}
+	<Predict api={import.meta.env.VITE_API_URL || "http://localhost:8000"} />
       <Chat />
     </main>
   );
