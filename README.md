@@ -53,9 +53,11 @@ The model underestimates very busy hours and overestimates very quiet ones.
 
 ## Screenshots
 
-!\[Dashboard](docs/screenshots/dashboard.png)
-!\[Prediction](docs/screenshots/prediction.png)
-!\[Assistant](docs/screenshots/assistant.png)
+<img src="docs/screenshots/dashboard.png" width="700">
+
+<img src="docs/screenshots/prediction.png" width="700">
+
+<img src="docs/screenshots/assistant.png" width="700">
 
 ## Team
 
