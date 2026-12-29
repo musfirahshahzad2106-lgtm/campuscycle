@@ -8,3 +8,5 @@ def health():
     return {"status": "ok"}
 from dashboard import router as dashboard_router
 app.include_router(dashboard_router)
+from rag import router as rag_router
+app.include_router(rag_router)

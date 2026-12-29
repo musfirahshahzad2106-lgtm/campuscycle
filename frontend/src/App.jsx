@@ -1,3 +1,4 @@
+import Chat from "./Chat";
 import { useEffect, useState } from "react";
 import { Bar, BarChart, CartesianGrid, Line, LineChart, ResponsiveContainer, Tooltip, XAxis, YAxis } from "recharts";
 
@@ -94,6 +95,7 @@ export default function App() {
           </div>
         </>
       )}
+      <Chat />
     </main>
   );
 }
